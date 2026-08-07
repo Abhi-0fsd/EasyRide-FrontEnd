@@ -1,0 +1,77 @@
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>Application Settings</h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label class="form-label">Site Name</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    [value]="settings.siteName"
+                    readonly>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Admin Email</label>
+                <input
+                    type="email"
+                    class="form-control"
+                    [value]="settings.adminEmail"
+                    readonly>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Support Phone</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    [value]="settings.phone"
+                    readonly>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Currency</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    [value]="settings.currency"
+                    readonly>
+            </div>
+
+            <div class="form-check form-switch mb-3">
+                <input
+                    class="form-check-input"
+                    type="checkbox"
+                    [checked]="settings.notifications">
+                <label class="form-check-label">
+                    Enable Notifications
+                </label>
+            </div>
+
+            <div class="form-check form-switch mb-4">
+                <input
+                    class="form-check-input"
+                    type="checkbox"
+                    [checked]="settings.maintenanceMode">
+                <label class="form-check-label">
+                    Maintenance Mode
+                </label>
+            </div>
+
+            <button
+                class="btn btn-success"
+                (click)="saveSettings()">
+                Save Settings
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

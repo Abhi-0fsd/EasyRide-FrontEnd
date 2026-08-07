@@ -1,0 +1,82 @@
+<img src="car-bg.jpg" class="background-image">
+
+<!-- Hero Section -->
+    <div class="hero">
+
+        <!-- Left Content -->
+        <div class="left-content">
+
+            <h1>
+                Join <span>EasyRide</span><br>
+                Start Your Journey Today!
+            </h1>
+
+            <p>
+                Create your account and unlock a smarter,
+                safer and convenient ride experience.
+            </p>
+
+            <div class="features">
+
+                <div class="feature">
+                    🚘 Easy Booking
+                </div>
+
+                <div class="feature">
+                    🛡 Safe & Secure
+                </div>
+
+                <div class="feature">
+                    📍 Live Tracking
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Register Card -->
+
+        <div class="register-card">
+
+            <h2>Create Account</h2>
+            <p>Fill the details to continue</p>
+
+            <form (ngSubmit)="register()" #registerForm="ngForm">
+
+                <input type="text" placeholder="Full Name" name="fullName" [(ngModel)]="regData.fullName">
+
+                <input type="email" placeholder="Email" name="email" [(ngModel)]="regData.email">
+
+                <input type="tel" placeholder="Phone" name="phone" [(ngModel)]="regData.phone">
+
+                <input [type]="showPassword ? 'text':'password'"
+                    placeholder="Password" name="password" [(ngModel)]="regData.password">
+
+<input
+  [type]="showPassword ? 'text' : 'password'"
+  placeholder="Confirm Password"
+  name="confirmPassword"
+  [(ngModel)]="confirmPassword">
+
+                <label class="checkbox">
+
+                    <input type="checkbox">
+
+                    I agree to Terms & Conditions
+
+                </label>
+
+                <button type="submit">
+                    Create Account
+                </button>
+
+                <p class="login-text">
+                    Already have an account?
+                    <a routerLink="/login">Login</a>
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>

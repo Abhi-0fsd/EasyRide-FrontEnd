@@ -1,0 +1,40 @@
+.card{
+
+    transition:0.3s;
+    border:none;
+    border-radius:12px;
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.card img{
+
+    height:220px;
+    object-fit:cover;
+    border-radius:12px 12px 0 0;
+
+}
+
+.card-footer{
+
+    background:white;
+    border:none;
+
+}
+
+.btn-warning{
+
+    font-weight:bold;
+
+}
+
+.badge{
+
+    font-size:15px;
+
+}

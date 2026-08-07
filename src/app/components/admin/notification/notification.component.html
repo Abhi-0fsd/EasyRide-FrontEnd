@@ -1,0 +1,15 @@
+<h2>Notifications</h2>
+
+<div class="notification-card"
+     *ngFor="let n of notifications">
+
+    <p>{{n.message}}</p>
+
+    <small>{{n.createdAt}}</small>
+    <button>
+
+🔔 {{notifications.length}}
+
+</button>
+
+</div>

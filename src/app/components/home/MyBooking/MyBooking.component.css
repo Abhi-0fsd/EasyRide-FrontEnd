@@ -1,0 +1,286 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef2f6;
+}
+
+/* Header */
+
+.header{
+
+    height:70px;
+
+    background:#1f2937;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 40px;
+
+}
+
+.logo{
+
+    color:#ffc107;
+
+    font-size:28px;
+
+    font-weight:bold;
+
+}
+
+.menu{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:35px;
+
+}
+
+.menu li a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:16px;
+
+    transition:.3s;
+
+}
+
+.menu li a:hover{
+
+    color:#ffc107;
+
+}
+
+.logout{
+
+    background:#ffc107;
+
+    color:#000;
+
+    border:none;
+
+    padding:10px 22px;
+
+    border-radius:6px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+}
+
+.logout:hover{
+
+    background:#ffb300;
+
+}
+
+/* Page */
+
+.booking-container{
+
+    width:100%;
+
+    min-height:100vh;
+
+}
+
+/* Card */
+
+.card{
+
+    width:92%;
+
+    margin:40px auto;
+
+    background:white;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+    box-shadow:0 4px 18px rgba(0,0,0,.12);
+
+}
+
+.card-header{
+
+    background:#496788;
+
+    color:white;
+
+    padding:18px 25px;
+
+}
+
+.card-header h2{
+
+    font-size:28px;
+
+}
+
+/* Table */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+thead{
+
+    background:#f5f6fa;
+
+}
+
+th{
+
+    padding:18px;
+
+    text-align:left;
+
+    font-size:15px;
+
+    color:#333;
+
+}
+
+td{
+
+    padding:18px;
+
+    border-top:1px solid #ececec;
+
+}
+
+tbody tr:hover{
+
+    background:#f7fbff;
+
+}
+
+/* Status */
+
+.confirmed{
+
+    background:#d4edda;
+
+    color:#155724;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+.pending{
+
+    background:#fff3cd;
+
+    color:#856404;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+.cancelled{
+
+    background:#f8d7da;
+
+    color:#721c24;
+
+    padding:6px 14px;
+
+    border-radius:20px;
+
+    font-weight:600;
+
+}
+
+/* Button */
+
+.view{
+
+    background:#0d6efd;
+
+    color:white;
+
+    border:none;
+
+    padding:9px 18px;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+}
+
+.view:hover{
+
+    background:#0b5ed7;
+
+}
+
+/* Responsive */
+
+@media(max-width:900px){
+
+.header{
+
+    flex-direction:column;
+
+    height:auto;
+
+    padding:20px;
+
+}
+
+.menu{
+
+    margin:15px 0;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+}
+
+.card{
+
+    width:98%;
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    min-width:850px;
+
+}
+
+}

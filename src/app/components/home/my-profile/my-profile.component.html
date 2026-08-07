@@ -1,0 +1,55 @@
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>My Profile</h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="text-center mb-4">
+                <img src="https://via.placeholder.com/150"
+                     class="rounded-circle"
+                     width="150"
+                     height="150">
+            </div>
+
+            <table class="table table-bordered">
+
+                <tr>
+                    <th>Name</th>
+                    <td>{{customer.name}}</td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td>{{customer.email}}</td>
+                </tr>
+
+                <tr>
+                    <th>Phone</th>
+                    <td>{{customer.phone}}</td>
+                </tr>
+
+                <tr>
+                    <th>Address</th>
+                    <td>{{customer.address}}</td>
+                </tr>
+
+                <tr>
+                    <th>Driving License</th>
+                    <td>{{customer.license}}</td>
+                </tr>
+
+            </table>
+
+            <button class="btn btn-success">
+                Edit Profile
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

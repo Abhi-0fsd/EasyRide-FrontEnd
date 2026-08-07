@@ -1,0 +1,29 @@
+<section class="pricing">
+
+    <h4>OUR PRICING</h4>
+    <h1>Choose Your Rental Plan</h1>
+
+    <div class="cards">
+
+        <div class="card" *ngFor="let plan of plans">
+
+            <h2>{{plan.title}}</h2>
+
+            <div class="price">
+                {{plan.price}}
+                <span>{{plan.duration}}</span>
+            </div>
+
+            <ul>
+                <li *ngFor="let feature of plan.features">
+                    ✔ {{feature}}
+                </li>
+            </ul>
+
+            <button>Book Now</button>
+
+        </div>
+
+    </div>
+
+</section>

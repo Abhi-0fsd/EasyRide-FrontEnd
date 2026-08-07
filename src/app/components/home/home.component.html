@@ -1,0 +1,245 @@
+<!-- =================== Navbar =================== -->
+<app-nav></app-nav>
+<router-outlet></router-outlet>
+
+<!-- =================== Hero =================== -->
+
+<section class="hero py-5 bg-light">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+
+        <h1 class="display-4 fw-bold">
+          Rent Your Dream Car Today
+        </h1>
+
+        <p class="lead mt-3">
+          Affordable luxury and economy vehicles available for daily,
+          weekly and monthly rentals.
+        </p>
+
+        <a href="#cars" class="btn btn-warning btn-lg mt-3">
+          Book Now
+        </a>
+
+      </div>
+
+      <div class="col-lg-6 text-center">
+
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900" class="img-fluid rounded shadow"
+          alt="Car">
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =================== Booking =================== -->
+
+<section class="booking py-5">
+
+  <div class="container">
+
+    <div class="card shadow p-4">
+
+      <div class="row">
+
+        <div class="col-md-3">
+          <label class="form-label">Pick-up</label>
+          <input type="text" class="form-control" placeholder="City">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Pickup Date</label>
+          <input type="date" class="form-control">
+        </div>
+
+        <div class="col-md-3">
+          <label class="form-label">Return Date</label>
+          <input type="date" class="form-control">
+        </div>
+
+        <div class="col-md-3 d-grid">
+
+          <label class="form-label">&nbsp;</label>
+
+          <button class="btn btn-warning">
+            Search Cars
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =================== Featured Vehicles =================== -->
+
+<section class="py-5" id="cars">
+
+  <div class="container">
+
+    <h2 class="text-center fw-bold mb-5">
+      Featured Vehicles
+    </h2>
+
+    <div class="row g-4">
+
+      <!-- Vehicle List -->
+      @for(vehicle of vehicleList; track vehicle.vehicleId)
+      {
+      <div class="featured-vehicle col-lg-4">
+
+        <div class="card shadow h-100">
+
+          <img [src]="vehicle.images.length ? vehicle.images[0].imagePath : 'assets/no-image.webp'" class="card-img-top"
+            [alt]="vehicle.vehicleName">
+
+
+          <div class="card-body">
+
+            <h4>{{vehicle.vehicleName}}</h4>
+
+            <p>{{vehicle.brand}} • {{vehicle.categoryName}}</p>
+
+            <h3 class="text-warning">$ {{vehicle.rentPerDay}}/day</h3>
+
+            <button class="btn btn-warning w-100" (click)="bookVehicle(vehicle.vehicleId!)">
+              Book Now
+            </button>
+
+          </div>
+          <li class="nav-item">
+            <a routerLink="/vehicles" class="nav-link">
+              Vehicles
+            </a>
+          </li>
+
+        </div>
+
+      </div>
+
+      }
+
+
+
+
+
+
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =================== Why Choose Us =================== -->
+
+<section class="bg-light py-5" id="pricing">
+
+  <div class="container">
+
+    <h2 class="text-center fw-bold mb-5">
+      Why Choose EasyRide?
+    </h2>
+
+    <div class="row text-center">
+
+      <div class="col-md-4">
+
+        <i class="fa-solid fa-car-side fa-3x text-warning"></i>
+
+        <h4 class="mt-3">Premium Cars</h4>
+
+        <p>Wide range of economy and luxury cars.</p>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <i class="fa-solid fa-wallet fa-3x text-warning"></i>
+
+        <h4 class="mt-3">Affordable Price</h4>
+
+        <p>Competitive rental rates with no hidden charges.</p>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <i class="fa-solid fa-headset fa-3x text-warning"></i>
+
+        <h4 class="mt-3">24/7 Support</h4>
+
+        <p>Our team is available anytime for assistance.</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- =================== Contact =================== -->
+
+<section class="py-5" id="contact">
+
+  <div class="container">
+
+    <h2 class="text-center mb-5">
+      Contact Us
+    </h2>
+
+    <div class="row">
+
+      <div class="col-lg-6">
+
+        <input class="form-control mb-3" placeholder="Your Name">
+
+        <input class="form-control mb-3" placeholder="Email">
+
+        <textarea class="form-control mb-3" rows="5" placeholder="Message"></textarea>
+
+        <button class="btn btn-warning">
+          Send Message
+        </button>
+
+      </div>
+
+      <div class="col-lg-6">
+
+        <h4>EasyRide</h4>
+
+        <p>Email: info ateasyride.com</p>
+
+        <p>Phone: +1 234 567 890</p>
+
+        <p>Address: 123 Main Street, New York</p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+</section>
+
+<!-- =================== Footer =================== -->
+
+<footer class="bg-dark text-white text-center p-4">
+
+  © 2025 EasyRide Car Rental. All Rights Reserved.
+
+</footer>

@@ -1,0 +1,122 @@
+<img src="car-bg.jpg" class="background-image">
+
+<div class="hero">
+
+    <!-- Left -->
+
+    <div class="left">
+
+        <h1>
+
+            Welcome to
+            <span>EasyRide </span>
+
+        </h1>
+
+        <p>
+
+            Book your ride anytime,
+            anywhere with comfort,
+            safety and affordable pricing.
+
+        </p>
+
+        <div class="feature">
+
+            <h3>🚖 Easy Booking</h3>
+
+            <p>Book rides in just a few taps.</p>
+
+        </div>
+
+        <div class="feature">
+
+            <h3>🛡 Safe & Secure</h3>
+
+            <p>Your safety is our priority.</p>
+
+        </div>
+
+        <div class="feature">
+
+            <h3>📍 Live Tracking</h3>
+
+            <p>Track your ride in real time.</p>
+
+        </div>
+
+    </div>
+
+    <!-- Login Card -->
+
+    <div class="login-card">
+
+        <h2>Login</h2>
+
+        <p>Welcome Back 👋</p>
+
+        <form>
+
+            <label>Email</label>
+
+            <input type="email" placeholder="Enter your email" name="email" [(ngModel)]="logData.username">
+
+            <label>Password</label>
+
+            <input [type]="showPassword ? 'text':'password'" placeholder="Enter your password" name="password"
+                [(ngModel)]="logData.password">
+
+            <div class="options">
+
+                <label>
+
+                    <input type="checkbox">
+
+                    Remember Me
+
+                </label>
+
+                <a href="#">Forgot Password?</a>
+
+            </div>
+
+
+            <input class="login-btn" value="Login" type="submit" (click)="loginForm()" />
+
+            <div class="divider">
+
+                <span>OR</span>
+
+            </div>
+
+            <button type="button" class="google">
+
+                Google
+
+            </button>
+
+            <button type="button" class="facebook">
+
+                Facebook
+
+            </button>
+
+
+
+            <p class="register">
+
+                Don't have an account?
+
+                <a routerLink="/register">
+
+                    Register
+
+                </a>
+
+            </p>
+
+        </form>
+
+    </div>
+
+</div>

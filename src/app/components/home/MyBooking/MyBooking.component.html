@@ -1,0 +1,95 @@
+<div class="booking-container">
+
+    <!-- Header -->
+    <div class="header">
+
+        <div class="logo">
+            🚗 EasyRide
+        </div>
+
+        <ul class="menu">
+            <li><a routerLink="/home">Home</a></li>
+            <li><a routerLink="/vehicles">Vehicles</a></li>
+            <li><a routerLink="/booking">My Bookings</a></li>
+            <li><a routerLink="/profile">Profile</a></li>
+        </ul>
+
+        <button class="logout">
+            Logout
+        </button>
+
+    </div>
+
+    <!-- Card -->
+
+    <div class="card">
+
+        <div class="card-header">
+
+            <h2>My Bookings</h2>
+
+        </div>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Vehicle</th>
+                    <th>Pickup Date</th>
+                    <th>Dropoff Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                
+                <tr *ngFor="let booking of bookings">
+
+                    <td>{{booking.id}}</td>
+
+                    <td>{{booking.vehicle}}</td>
+
+                    <td>{{booking.pickup}}</td>
+
+                    <td>{{booking.dropoff}}</td>
+
+                    <td>₹{{booking.amount}}</td>
+
+                    <td>
+
+                        <span
+                        [ngClass]="{
+                            'confirmed':booking.status=='Confirmed',
+                            'pending':booking.status=='Pending',
+                            'cancelled':booking.status=='Cancelled'
+                        }">
+
+                            {{booking.status}}
+
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <button class="view">
+                            View
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

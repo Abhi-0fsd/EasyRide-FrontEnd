@@ -1,0 +1,35 @@
+<div class="container mt-5">
+
+    <div class="card shadow logout-card">
+
+        <div class="card-body text-center">
+
+            <div class="logout-icon">
+                🔒
+            </div>
+
+            <h3 class="mt-3">Logout</h3>
+
+            <p>
+                Hello <strong>{{userName}}</strong>,
+                <br>
+                Are you sure you want to logout?
+            </p>
+
+            <button
+                class="btn btn-danger me-2"
+                (click)="logout()">
+                Logout
+            </button>
+
+            <button
+                class="btn btn-secondary"
+                (click)="cancel()">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>

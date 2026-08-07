@@ -1,0 +1,16 @@
+.card{
+    border-radius:12px;
+}
+
+.card-header{
+    font-size:22px;
+    font-weight:bold;
+}
+
+img{
+    border:4px solid #0d6efd;
+}
+
+.table th{
+    width:220px;
+}

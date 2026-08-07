@@ -1,0 +1,30 @@
+<section class="services">
+
+    <h4>OUR SERVICES</h4>
+
+    <h1>What We Offer</h1>
+
+    <p class="subtitle">
+        EasyRide provides reliable, affordable, and convenient vehicle rental
+        services for all your travel needs.
+    </p>
+
+    <div class="service-container">
+
+        <div class="service-card" *ngFor="let service of services">
+
+            <div class="icon">
+                {{ service.icon }}
+            </div>
+
+            <h2>{{ service.title }}</h2>
+
+            <p>{{ service.description }}</p>
+
+            <button>Learn More</button>
+
+        </div>
+
+    </div>
+
+</section>
