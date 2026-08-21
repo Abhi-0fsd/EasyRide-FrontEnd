@@ -1,37 +1,52 @@
-import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Router, RouterModule } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-nav',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [
+    RouterLink,
+    RouterLinkActive
+  ],
   templateUrl: './nav.component.html',
-  styleUrls: ['./nav.component.css']
+  styleUrl: './nav.component.css'
 })
 export class NavComponent implements OnInit {
 
   isLoggedIn = false;
-  username = '';
+  isAdmin = false;
+
   name = '';
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
-    this.loadUser();
-  }
 
-  loadUser(): void {
     const token = localStorage.getItem('token');
-    this.username = localStorage.getItem('username') || '';
-    this.name = localStorage.getItem('name') || 'Guest';
+    const role = localStorage.getItem('role');
 
     this.isLoggedIn = !!token;
+
+    this.isAdmin = role === 'ADMIN';
+
+    this.name = localStorage.getItem('name') || 'User';
+
   }
 
   logout(): void {
-    localStorage.clear();
+
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    localStorage.removeItem('username');
+    localStorage.removeItem('name');
+
     this.isLoggedIn = false;
+    this.isAdmin = false;
+
     this.router.navigate(['/login']);
+
   }
+
 }

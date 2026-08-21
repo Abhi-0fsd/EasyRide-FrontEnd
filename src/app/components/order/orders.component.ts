@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { MyBooking, MyBookingService } from '../../services/mybooking.service';
 // import { OrderDto } from '../../models/orderDto.model'; // Uncomment if you have this model
 
 @Component({
@@ -11,76 +12,64 @@ import { RouterModule } from '@angular/router';
   templateUrl: './orders.component.html',
   styleUrls: ['./orders.component.css']
 })
-export class OrderComponent {
+export class OrderComponent implements OnInit {
+cancelBooking(arg0: number) {
+throw new Error('Method not implemented.');
+}
+addOrder() {
+throw new Error('Method not implemented.');
+}
+approveBooking(arg0: number) {
+throw new Error('Method not implemented.');
+}
+  
+   constructor(private mybookingService: MyBookingService) {}
+  
+   bookings: MyBooking[] = [];
+   newBooking:MyBooking= {
 
-  orders = [
+  bookingId: 0,
 
-    {
-      orderId: 101,
-      customer: "Abhirami",
-      vehicle: "Honda City",
-      pickupDate: "2026-07-10",
-      returnDate: "2026-07-12",
-      totalAmount: 3000,
-      status: "CONFIRMED"
-    },
+  bookingStatus: 'PENDING',
 
-    {
-      orderId: 102,
-      customer: "Rahul",
-      vehicle: "Royal Enfield",
-      pickupDate: "2026-07-11",
-      returnDate: "2026-07-13",
-      totalAmount: 1800,
-      status: "PENDING"
-    },
+  customerUsername: '',
 
-    {
-      orderId: 103,
-      customer: "Priya",
-      vehicle: "Swift Dzire",
-      pickupDate: "2026-07-15",
-      returnDate: "2026-07-18",
-      totalAmount: 4500,
-      status: "CANCELLED"
-    }
+  deliveryAddress: '',
 
-  ];
+  endDate: '',
 
-  order = {
-    orderId: 0,
-    customer: '',
-    vehicle: '',
-    pickupDate: '',
-    returnDate: '',
-    totalAmount: 0,
-    status: 'PENDING'
-  };
+  paymentId: null,
 
-  addOrder() {
-    this.orders.push({ ...this.order });
+  pickupLocation: '',
 
-    this.order = {
-      orderId: 0,
-      customer: '',
-      vehicle: '',
-      pickupDate: '',
-      returnDate: '',
-      totalAmount: 0,
-      status: 'PENDING'
-    };
+  startDate: '',
+
+  totalAmount: 0,
+
+  vehicleId: 0,
+
+  vehicleName: ''
+
+};
+  ngOnInit(): void {
+   
+    this.getCustomerBooking()
   }
 
-  editOrder(order: any) {
-    this.order = { ...order };
+
+  getCustomerBooking() {
+    this.mybookingService.getAllBookings().subscribe({
+      next: (data: MyBooking[]) => {
+        console.log('Bookings:', data);
+        this.bookings = data;
+      },
+
+      error: (error: any) => {
+        console.error('Error loading bookings:', error);
+      }
+    });
   }
 
-  updateOrder() {
-    console.log('Order Updated');
-  }
-
-  deleteOrder(id: number) {
-    this.orders = this.orders.filter(o => o.orderId !== id);
-  }
+  
 
 }

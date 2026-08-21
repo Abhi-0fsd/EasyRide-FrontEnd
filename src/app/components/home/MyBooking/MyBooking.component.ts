@@ -2,57 +2,42 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
+import {
+  MyBookingService,
+  MyBooking
+} from '../../../services/mybooking.service';
+import { NavComponent } from '../../nav/nav.component';
+
 @Component({
-  selector: 'app-root',
+  selector: 'app-my-bookings',
   standalone: true,
-  imports: [CommonModule,RouterModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+     NavComponent
+  ],
   templateUrl: './MyBooking.component.html',
   styleUrls: ['./MyBooking.component.css']
 })
-export class MyBookingComponent implements OnInit {
+export class MyBookingsComponent implements OnInit {
 
-  username:string|null=""
+  bookings: MyBooking[] = [];
+  username:string|null="";
 
+  constructor(private mybookingService: MyBookingService) {}
 
   ngOnInit(): void {
     this.username=localStorage.getItem("username");
-    this.getBooking();
+    this.mybookingService.getBookings(this.username!).subscribe({
+      next: (data: MyBooking[]) => {
+        console.log('Bookings:', data);
+        this.bookings = data;
+      },
+
+      error: (error: any) => {
+        console.error('Error loading bookings:', error);
+      }
+    });
+
   }
-
-  getBooking()
-  {
-      // this.bookingServive.getMyBookings(this.username).subscribe(
-      //   response=:?
-      // );
-  }
-
-
-
-  bookings = [
-    {
-      id: 101,
-      vehicle: 'Toyota Fortuner',
-      pickup: '10 Aug 2026',
-      dropoff: '12 Aug 2026',
-      amount: 3500,
-      status: 'Confirmed'
-    },
-    {
-      id: 102,
-      vehicle: 'Hyundai i20',
-      pickup: '15 Aug 2026',
-      dropoff: '16 Aug 2026',
-      amount: 1800,
-      status: 'Pending'
-    },
-    {
-      id: 103,
-      vehicle: 'Honda City',
-      pickup: '20 Aug 2026',
-      dropoff: '22 Aug 2026',
-      amount: 2600,
-      status: 'Cancelled'
-    }
-  ];
-
 }

@@ -1,114 +1,218 @@
-<div class="d-flex">
+<div class="admin-layout">
 
-    <!-- Sidebar -->
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
 
-    <div class="sidebar">
+        <h2>Admin Panel</h2>
 
-        <h3 class="text-center text-white py-4">
-            Admin Panel
-        </h3>
+        <nav>
 
-        <a routerLink="/admin/dashboard"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
-
-        <a routerLink="category"><i class="fa-solid fa-box"></i> Category </a>
-        <a routerLink="vehicle"><i class="fa-solid fa-box"></i> Vehicle </a>
-
-        <a routerLink="orders"><i class="fa-solid fa-cart-shopping"></i> Orders</a>
-
-        <a routerLink="customers"><i class="fa-solid fa-users"></i> Customers</a>
-
-        <li>
-            <a routerLink="/admin/users" routerLinkActive="active">
-                <i class="fa fa-users"></i>
-                Users
+            <a routerLink="/admin/dashboard">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
             </a>
-        </li>
-        <a routerLink="/admin/settings"><i class="fa-solid fa-gear"></i> Settings</a>
 
-        <a href="#" (click)="logout()">
-    <i class="fa-solid fa-right-from-bracket"></i> Logout
-</a>
+            <a routerLink="/admin/category">
+                <i class="fa-solid fa-box"></i>
+                <span>Category</span>
+            </a>
+
+            <a routerLink="/admin/vehicle">
+                <i class="fa-solid fa-car"></i>
+                <span>Vehicle</span>
+            </a>
+
+            <a routerLink="/admin/orders">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Orders</span>
+            </a>
+
+            <a routerLink="/admin/customers">
+                <i class="fa-solid fa-users"></i>
+                <span>Customers</span>
+            </a>
+
+            <a routerLink="/admin/users">
+                <i class="fa-solid fa-user-group"></i>
+                <span>Users</span>
+            </a>
+
+            <a routerLink="/admin/settings">
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="#" (click)="logout(); $event.preventDefault()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </nav>
+
+    </aside>
 
 
+    <!-- ================= MAIN ================= -->
+    <main class="main-content">
+
+        <!-- ================= HEADER ================= -->
+        <header class="topbar">
+
+            <h3>Dashboard</h3>
+
+            <div class="topbar-right">
+
+                <!-- ================= NOTIFICATION ================= -->
+                <div class="notification-wrapper">
+
+                    <button class="notification-btn" (click)="toggleNotifications()">
+
+                        <i class="fa-solid fa-bell"></i>
+
+                        <span class="notification-count" *ngIf="notifications.length > 0">
+
+                            {{ notifications.length }}
+
+                        </span>
+
+                    </button>
 
 
+                    <!-- Notification Dropdown -->
+                    <div class="notification-dropdown" *ngIf="showNotifications">
 
-    </div>
+                        <div class="notification-header">
+
+                            <h4>
+                                <i class="fa-solid fa-bell"></i>
+                                Notifications
+                            </h4>
+
+                            <button (click)="clearNotifications()">
+                                Clear
+                            </button>
+
+                        </div>
 
 
+                        <!-- Notifications -->
+                        <div class="notification-item" *ngFor="let notification of notifications">
 
-    <!-- Main Content -->
+                            <div class="notification-icon" [ngClass]="notification.status">
 
-    <div class="content">
+                                <i class="fa-solid fa-car"></i>
 
-        <!-- Navbar -->
+                            </div>
 
-        <nav class="navbar navbar-expand-lg bg-white shadow-sm">
+                            <div class="notification-text">
 
-            <div class="container-fluid">
+                                <strong>
+                                    {{ notification.title }}
+                                </strong>
 
-                <a class="navbar-brand" href="#">
-                    Dashboard
-                </a>
+                                <p>
+                                    {{ notification.message }}
+                                </p>
 
-                <div class="ms-auto d-flex gap-3">
+                                <small>
+                                    {{ notification.time }}
+                                </small>
 
-                    <div class="dropdown">
+                                <span class="status" [ngClass]="notification.status">
 
-                        <button class="btn btn-warning dropdown-toggle d-flex align-items-center"
-                            data-bs-toggle="dropdown">
+                                    {{ notification.status }}
 
-                            <i class="fa-solid fa-user-circle fs-4 me-2"></i>
+                                </span>
 
-                            {{ name }}
+                            </div>
 
-                        </button>
+                        </div>
 
-                        <ul class="dropdown-menu dropdown-menu-end">
 
-                            <li>
-                                <a class="dropdown-item" routerLink="/profile">
-                                    <i class="fa-solid fa-user me-2"></i>
-                                    My Profile
-                                </a>
-                            </li>
+                        <!-- Empty -->
+                        <div class="empty-notification" *ngIf="notifications.length === 0">
 
-                            <li>
-                                <a class="dropdown-item" routerLink="/bookings">
-                                    <i class="fa-solid fa-car me-2"></i>
-                                    My Bookings
-                                </a>
-                            </li>
+                            <i class="fa-solid fa-bell-slash"></i>
 
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
+                            <p>No notifications</p>
 
-                            <li>
-                                <button class="dropdown-item text-danger" (click)="logout()">
-
-                                    <i class="fa-solid fa-right-from-bracket me-2"></i>
-                                    Logout
-
-                                </button>
-                            </li>
-
-                        </ul>
+                        </div>
 
                     </div>
 
                 </div>
 
+
+                <!-- ================= PROFILE ================= -->
+                <div class="dropdown">
+
+                    <button class="profile-btn" data-bs-toggle="dropdown">
+
+                        <i class="fa-solid fa-circle-user"></i>
+
+                        {{ name }}
+
+                        <i class="fa-solid fa-chevron-down"></i>
+
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end">
+
+                        <li>
+                            <a class="dropdown-item" routerLink="/profile">
+
+                                <i class="fa-solid fa-user"></i>
+                                My Profile
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="dropdown-item" routerLink="/bookings">
+
+                                <i class="fa-solid fa-car"></i>
+                                My Bookings
+
+                            </a>
+                        </li>
+
+                        <li>
+                            <hr class="dropdown-divider">
+                        </li>
+
+                        <li>
+
+                            <button class="dropdown-item logout-item" (click)="logout()">
+
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                Logout
+
+                            </button>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
             </div>
 
-        </nav>
+        </header>
 
-        <div class="container-fluid p-4">
 
+        <!-- ================= DASHBOARD CONTENT ================= -->
+        <section class="dashboard-content">
+
+            <!-- CARDS -->
+            <div class="stats-grid">
+
+            </div>
+
+            <!-- YOUR CHILD ROUTES -->
             <router-outlet></router-outlet>
 
-        </div>
+        </section>
 
-    </div>
+    </main>
 
 </div>

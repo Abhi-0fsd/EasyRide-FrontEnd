@@ -21,8 +21,8 @@ import { ContactComponent } from './contact/contact.component';
 import { PricingComponent } from './pricing/pricing.component';
 import { ServicesComponent } from './service/service.component';
 import { AppComponent } from './app.component';
-import { MyBookingComponent } from './components/home/MyBooking/MyBooking.component';
 import { MyProfileComponent } from './components/home/my-profile/my-profile.component';
+import { MyBookingsComponent } from './components/home/MyBooking/MyBooking.component';
 
 export const routes: Routes = [
     {
@@ -39,13 +39,14 @@ export const routes: Routes = [
     { path: 'home', component: HomeComponent },
 
     {
+        path: 'my-bookings',
+        component: MyBookingsComponent
+    },
+    {
         path: 'my-profile',
         component: MyProfileComponent
-    }, 
-    {
-        path: 'my-bookings',
-        component: MyBookingComponent
     },
+    
 
     {
         path: 'bookings/:vehicleId', component: BookingComponent
@@ -53,6 +54,7 @@ export const routes: Routes = [
     {
         path: 'admin', component: AdminComponent, children: [
             { path: '', component: DashboardComponent },
+            { path: 'dashboard', component: DashboardComponent },
             { path: 'vehicle', component: VehicleComponent },
             { path: 'category', component: CategoryComponent },
             { path: 'orders', component: OrderComponent },

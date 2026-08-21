@@ -1,61 +1,115 @@
-import { Component, OnInit } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
-import { DashboardDto } from '../../models/dashboard.model';
-import { DashboardService } from '../../services/dashboard.service';
-
+import { Component, OnInit, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Router, RouterModule } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [RouterOutlet, RouterLink],
+
+  imports: [
+    CommonModule,
+    RouterModule
+  ],
+
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
 })
 export class AdminComponent implements OnInit {
 
-  constructor(private router:Router){}
+  private http = inject(HttpClient);
+  private router = inject(Router);
 
-  name: string | null = ''
-  isLoggedIn: boolean = false;
-  username: string | null = '';
+  name = 'Abhirami';
+
+  showNotifications = false;
+
+  notifications: any[] = [];
 
 
+  // ===============================
+  // COMPONENT LOAD
+  // ===============================
 
   ngOnInit(): void {
- 
-      this.loadUser()
-     
+
+    this.loadNotifications();
+
   }
 
 
-  // Load Logged-in User
-    loadUser(): void {
-  
-      const token = localStorage.getItem('token');
-      const username = localStorage.getItem('username');
-      const name = localStorage.getItem('name');
-  
-      this.isLoggedIn = !!token;
-  
-      this.username = username;
-      this.name=name;
-  
-    }
+  // ===============================
+  // LOAD NOTIFICATIONS
+  // ===============================
+
+  loadNotifications(): void {
+
+    this.http
+      .get<any[]>(
+        'http://localhost:8080/api/notifications/admin'
+      )
+      .subscribe({
+
+        next: (data) => {
+
+          this.notifications = data;
+
+          console.log(
+            'Notifications:',
+            this.notifications
+          );
+
+        },
+
+        error: (error) => {
+
+          console.error(
+            'Notification API Error:',
+            error
+          );
+
+        }
+
+      });
+
+  }
 
 
-  // Logout
+  // ===============================
+  // OPEN / CLOSE NOTIFICATION
+  // ===============================
+
+  toggleNotifications(): void {
+
+    this.showNotifications =
+      !this.showNotifications;
+
+  }
+
+
+  // ===============================
+  // CLEAR NOTIFICATIONS
+  // ===============================
+
+  clearNotifications(): void {
+
+    this.notifications = [];
+
+  }
+
+
+  // ===============================
+  // LOGOUT
+  // ===============================
+
   logout(): void {
 
-    localStorage.clear();
+    console.log('Logout clicked');
 
-    this.isLoggedIn = false;
-    this.username = '';
+    localStorage.removeItem('token');
 
     this.router.navigate(['/login']);
 
   }
-
- 
-
 
 }

@@ -1,16 +1,365 @@
-.card{
-    border-radius:12px;
+:host {
+  display: block;
+
+  min-height: 100vh;
+
+  background: #f5f7fb;
+
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.card-header{
-    font-size:22px;
-    font-weight:bold;
+
+/* ================================
+   PROFILE PAGE
+================================ */
+
+.profile-page {
+
+  min-height: calc(100vh - 80px);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: flex-start;
+
+  padding: 45px 20px;
+
+  box-sizing: border-box;
 }
 
-img{
-    border:4px solid #0d6efd;
+
+/* ================================
+   PROFILE CARD
+================================ */
+
+.profile-card {
+
+  width: 100%;
+
+  max-width: 700px;
+
+  background: #ffffff;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 5px 25px rgba(0, 0, 0, 0.10);
+
 }
 
-.table th{
-    width:220px;
+
+/* ================================
+   HEADER
+================================ */
+
+.profile-header {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  padding: 30px;
+
+  background: #20252b;
+
+  color: white;
+
+}
+
+
+/* ================================
+   AVATAR
+================================ */
+
+.profile-avatar {
+
+  width: 75px;
+
+  height: 75px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  background: #ffb900;
+
+  color: #20252b;
+
+  font-size: 32px;
+
+  font-weight: bold;
+
+}
+
+
+/* ================================
+   TITLE
+================================ */
+
+.profile-title h2 {
+
+  margin: 0;
+
+  font-size: 25px;
+
+}
+
+.profile-title p {
+
+  margin: 6px 0 0;
+
+  color: #d4d4d4;
+
+  font-size: 14px;
+
+}
+
+
+/* ================================
+   BODY
+================================ */
+
+.profile-body {
+
+  padding: 30px;
+
+}
+
+.profile-body h3 {
+
+  margin: 0 0 20px;
+
+  color: #333;
+
+  font-size: 20px;
+
+}
+
+
+/* ================================
+   PROFILE ROW
+================================ */
+
+.profile-row {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 16px 0;
+
+  border-bottom: 1px solid #eeeeee;
+
+}
+
+
+/* ================================
+   ICON
+================================ */
+
+.profile-icon {
+
+  width: 42px;
+
+  height: 42px;
+
+  min-width: 42px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #fff3cd;
+
+  color: #856404;
+
+  font-size: 18px;
+
+}
+
+
+/* ================================
+   INFO
+================================ */
+
+.profile-info {
+
+  flex: 1;
+
+}
+
+.profile-info label {
+
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #888;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+}
+
+.profile-info p {
+
+  margin: 0;
+
+  color: #333;
+
+  font-size: 15px;
+
+}
+
+
+/* ================================
+   ACTIONS
+================================ */
+
+.profile-actions {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 12px;
+
+  margin-top: 30px;
+
+}
+
+
+/* ================================
+   BACK BUTTON
+================================ */
+
+.back-btn {
+
+  padding: 11px 22px;
+
+  border: none;
+
+  border-radius: 6px;
+
+  background: #6c757d;
+
+  color: white;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+}
+
+.back-btn:hover {
+
+  background: #5a6268;
+
+}
+
+
+/* ================================
+   EDIT BUTTON
+================================ */
+
+.edit-btn {
+
+  padding: 11px 22px;
+
+  border: none;
+
+  border-radius: 6px;
+
+  background: #ffb900;
+
+  color: #20252b;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+}
+
+.edit-btn:hover {
+
+  background: #e0a800;
+
+}
+
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+  .profile-page {
+
+    padding: 20px 15px;
+
+  }
+
+  .profile-header {
+
+    padding: 22px;
+
+  }
+
+  .profile-avatar {
+
+    width: 60px;
+
+    height: 60px;
+
+    font-size: 25px;
+
+  }
+
+  .profile-title h2 {
+
+    font-size: 20px;
+
+  }
+
+  .profile-body {
+
+    padding: 22px;
+
+  }
+
+  .profile-actions {
+
+    flex-direction: column;
+
+  }
+
+  .back-btn,
+  .edit-btn {
+
+    width: 100%;
+
+  }
+
 }

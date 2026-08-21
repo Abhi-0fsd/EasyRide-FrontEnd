@@ -1,113 +1,239 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+
   <div class="container">
 
-    <!-- Logo -->
-    <a class="navbar-brand fw-bold text-warning fs-2" routerLink="/home">
+    <!-- LOGO -->
+    <a
+      class="navbar-brand fw-bold text-warning fs-2"
+      routerLink="/home">
       🚗 EasyRide
     </a>
 
-    <!-- Mobile Toggle -->
+
+    <!-- MOBILE TOGGLE -->
     <button
       class="navbar-toggler"
       type="button"
       data-bs-toggle="collapse"
-      data-bs-target="#menu">
+      data-bs-target="#menu"
+      aria-controls="menu"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+
       <span class="navbar-toggler-icon"></span>
+
     </button>
 
-    <div class="collapse navbar-collapse" id="menu">
 
-      <!-- Left Menu -->
+    <!-- NAVIGATION -->
+    <div
+      class="collapse navbar-collapse"
+      id="menu">
+
+      <!-- CENTER MENU -->
       <ul class="navbar-nav mx-auto">
 
+        <!-- HOME -->
         <li class="nav-item">
-          <a class="nav-link" routerLink="/home" routerLinkActive="active">
+          <a
+            class="nav-link"
+            routerLink="/home"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
             Home
           </a>
         </li>
 
+
+        <!-- ABOUT -->
         <li class="nav-item">
-          <a class="nav-link" routerLink="/about">
+          <a
+            class="nav-link"
+            routerLink="/about"
+            routerLinkActive="active">
             About
           </a>
         </li>
 
+
+        <!-- VEHICLES -->
         <li class="nav-item">
-          <a class="nav-link" routerLink="/home/vehicles">
+          <a
+            class="nav-link"
+            routerLink="/home/vehicles"
+            routerLinkActive="active">
             Vehicles
           </a>
         </li>
 
+
+        <!-- PRICING -->
         <li class="nav-item">
-          <a class="nav-link" routerLink="/pricing">
+          <a
+            class="nav-link"
+            routerLink="/pricing"
+            routerLinkActive="active">
             Pricing
           </a>
         </li>
 
+
+        <!-- CONTACT -->
         <li class="nav-item">
-          <a class="nav-link" routerLink="/contact">
+          <a
+            class="nav-link"
+            routerLink="/contact"
+            routerLinkActive="active">
             Contact
           </a>
         </li>
 
+
+        <!-- =========================
+             ADMIN MENU
+        ========================== -->
+
+        @if (isAdmin) {
+
+          <li class="nav-item">
+            <a
+              class="nav-link admin-link"
+              routerLink="/admin/dashboard"
+              routerLinkActive="active">
+
+              <i class="fa-solid fa-gauge-high me-1"></i>
+              Admin Dashboard
+
+            </a>
+          </li>
+
+        }
+
       </ul>
 
-      <!-- Right Side -->
+
+      <!-- RIGHT SIDE -->
       <div class="d-flex align-items-center">
 
-        @if(!isLoggedIn){
 
-          <button class="btn btn-outline-warning me-2" routerLink="/login">
+        <!-- NOT LOGGED IN -->
+        @if (!isLoggedIn) {
+
+          <button
+            type="button"
+            class="btn btn-outline-warning me-2"
+            routerLink="/login">
+
             Login
+
           </button>
 
-          <button class="btn btn-warning" routerLink="/register">
+
+          <button
+            type="button"
+            class="btn btn-warning"
+            routerLink="/register">
+
             Register
+
           </button>
 
         }
 
-        @else{
+
+        <!-- LOGGED IN -->
+        @else {
 
           <div class="dropdown">
 
+            <!-- PROFILE -->
             <button
-              class="btn btn-warning dropdown-toggle"
               type="button"
-              data-bs-toggle="dropdown">
+              class="btn btn-warning dropdown-toggle profile-btn"
+              data-bs-toggle="dropdown"
+              aria-expanded="false">
 
               <i class="fa-solid fa-user me-2"></i>
+
               {{ name }}
 
             </button>
 
+
+            <!-- DROPDOWN -->
             <ul class="dropdown-menu dropdown-menu-end">
 
+
+              <!-- MY PROFILE -->
               <li>
-                <a class="dropdown-item" routerLink="/my-profile">
+                <a
+                  class="dropdown-item"
+                  routerLink="/my-profile">
+
                   <i class="fa-solid fa-user me-2"></i>
                   My Profile
+
                 </a>
               </li>
 
+
+              <!-- MY BOOKINGS -->
               <li>
-                <a class="dropdown-item" routerLink="/my-bookings">
+                <a
+                  class="dropdown-item"
+                  routerLink="/my-bookings">
+
                   <i class="fa-solid fa-car me-2"></i>
                   My Bookings
+
                 </a>
               </li>
 
-              <li><hr class="dropdown-divider"></li>
 
+              <!-- =========================
+                   ADMIN DASHBOARD
+              ========================== -->
+
+              @if (isAdmin) {
+
+                <li>
+                  <hr class="dropdown-divider">
+                </li>
+
+                <li>
+                  <a
+                    class="dropdown-item text-primary fw-bold"
+                    routerLink="/admin/dashboard">
+
+                    <i class="fa-solid fa-gauge-high me-2"></i>
+                    Admin Dashboard
+
+                  </a>
+                </li>
+
+              }
+
+
+              <!-- DIVIDER -->
               <li>
+                <hr class="dropdown-divider">
+              </li>
+
+
+              <!-- LOGOUT -->
+              <li>
+
                 <button
+                  type="button"
                   class="dropdown-item text-danger"
                   (click)="logout()">
 
                   <i class="fa-solid fa-right-from-bracket me-2"></i>
+
                   Logout
 
                 </button>
+
               </li>
 
             </ul>
@@ -121,4 +247,5 @@
     </div>
 
   </div>
+
 </nav>

@@ -8,7 +8,7 @@ import { VehicleDto } from '../../../models/vehicleDto.model';
 import { BookingDTO } from '../../../models/BookingDto.model';
 
 import { VehicleService } from '../../../services/vehicle.service';
-import { BookingService } from '../../../services/booking-service';
+import { BookingService } from '../../../services/booking.service';
 
 @Component({
   selector: 'app-booking',

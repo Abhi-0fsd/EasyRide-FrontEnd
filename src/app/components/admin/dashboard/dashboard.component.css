@@ -1,67 +1,135 @@
-/* Dashboard Background */
+/* ================================= */
+/* RECENT ORDERS */
+/* ================================= */
 
-.dashboard-bg{
-
-    min-height:100vh;
-
-    padding:30px;
-
-    background:
-    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-    url('https://static-cdn.cars24.com/prod/auto-news24-cms/cars24-blog-images/2026/02/09/4533d794-10b5-4473-96e7-801eff61ca6c-top-11-most-expensive-cars-in-india--price-specification-and-features.webp?w=356&dpr=2.625&optimize=low&format=auto&quality=50');
-
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    background-attachment:fixed;
+.recent-orders {
+  background: white;
+  margin-top: 25px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
 }
 
-/* Cards */
 
-.card{
+/* HEADER */
 
-    background:rgba(255,255,255,.92);
+.recent-orders-header {
+  background: #1677f2;
+  color: white;
 
-    border:none;
+  padding: 12px 15px;
 
-    border-radius:15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 
-    box-shadow:0 8px 20px rgba(0,0,0,.25);
-
-    backdrop-filter:blur(5px);
+  font-size: 15px;
+  font-weight: 600;
 }
 
-.card h5{
-    font-weight:600;
+
+/* VIEW ALL BUTTON */
+
+.view-all-btn {
+  background: white;
+  color: #1677f2;
+
+  border: none;
+
+  padding: 6px 14px;
+
+  border-radius: 5px;
+
+  cursor: pointer;
+
+  font-weight: 600;
 }
 
-.card h2{
-    font-weight:bold;
+
+.view-all-btn:hover {
+  background: #eeeeee;
 }
 
-/* Table */
 
-.table{
-    background:#fff;
+/* TABLE */
+
+.orders-table-container {
+  padding: 10px 15px 20px;
+
+  overflow-x: auto;
 }
 
-.table thead{
-    background:#0d6efd;
-    color:#fff;
+
+.orders-table-container table {
+  width: 100%;
+
+  border-collapse: collapse;
 }
 
-/* Icons */
 
-.card i{
-    font-size:35px;
+.orders-table-container th {
+  text-align: left;
+
+  padding: 12px 7px;
+
+  border-bottom: 1px solid #ddd;
+
+  font-size: 14px;
 }
 
-/* Responsive */
 
-@media(max-width:768px){
+.orders-table-container td {
+  padding: 12px 7px;
 
-.dashboard-bg{
-    padding:15px;
+  border-bottom: 1px solid #ddd;
+
+  font-size: 14px;
 }
 
+
+/* STATUS */
+
+.status {
+  display: inline-block;
+
+  padding: 4px 9px;
+
+  border-radius: 5px;
+
+  color: white;
+
+  font-size: 11px;
+
+  font-weight: bold;
+}
+
+
+.status.pending {
+  background: #ffb300;
+}
+
+
+.status.confirmed {
+  background: #198754;
+}
+
+
+.status.delivered {
+  background: #198754;
+}
+
+
+.status.cancelled {
+  background: #dc3545;
+}
+
+
+/* NO ORDERS */
+
+.no-orders {
+  text-align: center;
+
+  padding: 25px !important;
+
+  color: #777;
 }
